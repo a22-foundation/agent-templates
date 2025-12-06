@@ -1,0 +1,28 @@
+data Message {
+    text: string
+}
+
+event "user_message" {
+    payload = data.Message
+}
+
+tool "system_log" {
+    schema {
+        message: string
+    }
+    handler = external("console.log")
+}
+
+workflow "chat" {
+    steps {
+        log = tool "system_log" { message = "Received message" }
+    }
+}
+
+agent "robin" {
+    // A personal AI sidekick
+    capabilities = ["conversation"]
+    on event "user_message" {
+        call workflow "chat"
+    }
+}
